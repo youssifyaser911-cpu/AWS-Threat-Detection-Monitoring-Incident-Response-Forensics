@@ -1,0 +1,19 @@
+2:37 - عملت بكت depi-public-test-muhammad وشلت Block public access
+
+2:40 - رفعت customers.csv وحطيت bucket policy خلت البكت Public (محاكاة الغلطة)
+
+2:45 - شغلت SSM Automation (AWS-DisableS3BucketPublicReadWrite) على البكت - Success
+
+2:46 - اتأكدت إن Block all public access رجع On
+
+2:48 - فتحت لينك customers.csv من بره وطلع AccessDenied (القفل نجح)
+
+2:50 - عملت Role اسمه ssm-s3-remediation-role عشان SSM يقفل البكت لوحده
+
+2:52 - فعلت Automatic remediation على s3-bucket-public-read-prohibited
+
+2:53 - فتحت البكت تاني (Block public access = Off) عشان أجرب القفل الأوتوماتيك
+
+14:56 - Config اكتشف البكت المفتوح وشغل AWS-DisableS3BucketPublicReadWrite لوحده - SUCCEEDED
+
+14:56 - البكت اتقفل أوتوماتيك (حوالي 3 دقايق من الغلطة للقفل)
